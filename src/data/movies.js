@@ -1,7 +1,11 @@
 // Demo catalog. Posters live in public/assets, so URLs start with /assets/...
-const IMG = (f) => `/assets/image/movie/${f}`;
-const BACK = (f) => `/assets/image/suggest-movie/${f}`;
-const ACTOR = (f) => `/assets/image/actor/Spider-man/${f}`;
+
+const BASE = import.meta.env.BASE_URL;
+
+const IMG = (f) => `${BASE}assets/image/movie/${f}`;
+const BACK = (f) => `${BASE}assets/image/suggest-movie/${f}`;
+const ACTOR = (f) => `${BASE}assets/image/actor/Spider-man/${f}`;
+
 
 // [title, year, runtime, genres, rating, tagline, overview, extra]
 const RAW = [
