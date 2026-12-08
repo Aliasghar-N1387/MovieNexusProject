@@ -169,7 +169,7 @@ export default function Navbar() {
       ? `/explore?genres=${encodeURIComponent(selected.join(","))}`
       : "/explore";
 
-    window.location.href = query;
+    navigate(query);
     setDiscoverOpen(false);
     setMobileDiscover(false);
     setSelected([]);
