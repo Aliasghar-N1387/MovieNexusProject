@@ -251,6 +251,27 @@ export default function WatchMovie() {
     );
   }
 
+  if (!movie.video) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#070708] px-5 pt-20 text-white">
+        <section className="max-w-xl text-center">
+          <Film className="mx-auto mb-5 text-red-500" size={42} />
+          <h1 className="text-2xl font-bold">{movie.title}</h1>
+          <p className="mt-4 leading-7 text-zinc-400">
+            This is a demo movie catalog. A playable video file has not been
+            included for this title, so playback is not available yet.
+          </p>
+          <Link
+            to={`/movie/${movie.id}`}
+            className="mt-7 inline-flex rounded-full bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-500"
+          >
+            Back to movie details
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
   const progress = duration ? (currentTime / duration) * 100 : 0;
 
   const remaining = Math.max(0, duration - currentTime);
