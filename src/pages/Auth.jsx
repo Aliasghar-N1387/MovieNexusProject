@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -21,8 +21,7 @@ import CursorTrail from "../components/auth/CursorTrail.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { registerLocalUser, loginLocalUser } from "../services/localAuth.js";
 
-const VIDEO_SRC = "/assets/video/trailer/auth-cinematic-reel.mp4"; // keep your working path
-const POSTER_SRC = "/assets/image/suggest-movie/The_odyssey_poster.avif";
+const POSTER_SRC = `${import.meta.env.BASE_URL}assets/image/suggest-movie/The_odyssey_poster.avif`;
 const REMEMBER_KEY = "movienexus:remembered-email"; // stores the email only, never a password
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY = { name: "", email: "", password: "", confirm: "", terms: false };
@@ -99,36 +98,13 @@ function Field({ id, label, icon: Icon, error, right, ...props }) {
 }
 
 function CinemaBackdrop() {
-  const [failed, setFailed] = useState(false);
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduced(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  const still = failed || reduced;
   return (
     <div aria-hidden="true" className="fixed inset-0 overflow-hidden bg-ink">
-      {still ? (
-        <img src={POSTER_SRC} alt="" className="h-full w-full object-cover" />
-      ) : (
-        <video
-          className="h-full w-full object-cover [filter:saturate(1.1)_contrast(1.08)]"
-          src={VIDEO_SRC}
-          poster={POSTER_SRC}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          tabIndex={-1}
-          onError={() => setFailed(true)}
-        />
-      )}
-      {/* Black overlay: bg-black/55 is the main dial. Use /45 for brighter, /65 for darker. */}
+      <img
+        src={POSTER_SRC}
+        alt=""
+        className="h-full w-full object-cover"
+      />
       <div className="absolute inset-0 bg-black/55" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.1)_0%,rgba(0,0,0,0.75)_100%)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70" />
