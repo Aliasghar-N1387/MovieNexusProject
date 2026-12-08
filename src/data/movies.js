@@ -341,8 +341,7 @@ const RAW = [
     {
       poster: IMG("Heart_of_the_beast.avif"),
       backdrop: BACK("heart_of_the_beast_poster_enhanced.avif"),
-      video: "/video/movie/Heart.of.the.Beast.mkv",
-    },
+      video: `${BASE}video/movie/Heart.of.the.Beast.mkv`,    },
   ],
 ];
 
